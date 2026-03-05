@@ -1,0 +1,67 @@
+// Prisma Client generator
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Database connection
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// User model
+model User {
+  id        Int        @id @default(autoincrement())
+  name      String?
+  email     String     @unique
+  password  String
+  role      String     @default("customer")
+  createdAt DateTime   @default(now())
+  orders    Order[]
+  cartItems CartItem[]
+}
+
+// Restaurant model
+model Restaurant {
+  id          Int        @id @default(autoincrement())
+  name        String
+  description String?
+  address     String?
+  menuItems   MenuItem[]
+  orders      Order[]
+  cartItems   CartItem[]
+}
+
+// MenuItem model
+model MenuItem {
+  id           Int        @id @default(autoincrement())
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  restaurantId Int
+  name         String
+  description  String?
+  price        Float
+}
+
+// Order model
+model Order {
+  id           Int        @id @default(autoincrement())
+  user         User       @relation(fields: [userId], references: [id])
+  userId       Int
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  restaurantId Int
+  status       String     @default("created")
+  total        Float
+  createdAt    DateTime   @default(now())
+}
+
+model CartItem {
+  id           Int        @id @default(autoincrement())
+  user         User       @relation(fields: [userId], references: [id])
+  userId       Int
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  restaurantId Int
+  dishName     String
+  price        Float
+  quantity     Int        @default(1)
+  createdAt    DateTime   @default(now())
+}

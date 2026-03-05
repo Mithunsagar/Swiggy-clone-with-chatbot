@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------
+   Base Theme Colors
+--------------------------------------------------------- */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* Tailwind Theme Variables */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ---------------------------------------------------------
+   Fix dark mode – DO NOT force white text globally
+--------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #e6e6e6;
+  }
+}
+
+/* base body styling without forcing global text color */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* remove dangerous forced white text */
+html.dark {
+  background-color: #121212;
+}
+
+/* ---------------------------------------------------------
+   UNIVERSAL FIX – ensures form elements are ALWAYS visible
+--------------------------------------------------------- */
+input,
+textarea,
+select {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #d1d1d1 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #555555 !important;
+}
+
+label {
+  color: #000000 !important;
+}
+
+/* Buttons inside modal */
+button {
+  color: #000000;
+}
+
+/* ---------------------------------------------------------
+   Modal visibility fix — ensures everything is visible
+--------------------------------------------------------- */
+.modal-content,
+.modal-content * {
+  color: #000000 !important;
+  background: transparent;
+}
+
+/* Optional: improve input focus visibility */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #333333 !important;
+  outline: none !important;
+  box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.3);
+}
+/* FIX: Modal title + item text visibility */
+.order-modal h2,
+.order-modal p,
+.order-modal span {
+  color: #000000 !important;
+}
+
+/* Fix for item title next to price */
+.order-modal .item-title {
+  color: #000000 !important;
+  font-weight: 600;
+}
+
+/* Fix for order header background */
+.order-modal {
+  color: #000000 !important;
+}
